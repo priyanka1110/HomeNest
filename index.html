@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomzNest | Premium Real Estate Advisory</title>
+  <meta name="description" content="Discover premium properties, upcoming launches and luxury homes across India's top cities.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="navigateTo('home')">
+        <div class="logo-icon">🏠</div>
+        Homz<span>Nest</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link-item" data-page="home" onclick="navigateTo('home')">Home</a></li>
+        <li>
+          <a href="#" onclick="navigateTo('listings')">Upcoming Projects <span class="chevron">▾</span></a>
+          <div class="dropdown">
+            <a href="#" onclick="filterByCity('Bangalore')">🏙 Bangalore</a>
+            <a href="#" onclick="filterByCity('Hyderabad')">🌆 Hyderabad</a>
+            <a href="#" onclick="filterByCity('Mumbai Region')">🌃 Mumbai</a>
+            <a href="#" onclick="filterByCity('Pune')">🏘 Pune</a>
+            <a href="#" onclick="filterByCity('Chennai')">🌇 Chennai</a>
+            <a href="#" onclick="filterByCity('Goa')">🌴 Goa</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="navigateTo('listings')">All Properties <span class="chevron">▾</span></a>
+          <div class="dropdown">
+            <a href="#" onclick="navigateTo('listings');setTimeout(()=>{document.getElementById('filter-type').value='Apartment';applyFilters()},100)">🏢 Apartments</a>
+            <a href="#" onclick="navigateTo('listings');setTimeout(()=>{document.getElementById('filter-type').value='Villa';applyFilters()},100)">🏡 Villas</a>
+            <a href="#" onclick="navigateTo('listings');setTimeout(()=>{document.getElementById('filter-type').value='Plot';applyFilters()},100)">🏗 Plots</a>
+          </div>
+        </li>
+        <li><a href="#" onclick="navigateTo('listings')">New Launch</a></li>
+        <li><a href="#" onclick="navigateTo('about')">About Us</a></li>
+        <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn-phone" href="tel:+919590144144">
+          📞 +91 9590 144 144
+        </a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE NAV ===== -->
+<nav class="mobile-nav" id="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="#" onclick="navigateTo('home')">🏠 Home</a></li>
+    <li><a href="#" onclick="navigateTo('listings')">🏢 All Properties</a></li>
+    <li><a href="#" onclick="filterByCity('Bangalore')">🏙 Bangalore</a></li>
+    <li><a href="#" onclick="filterByCity('Hyderabad')">🌆 Hyderabad</a></li>
+    <li><a href="#" onclick="filterByCity('Mumbai Region')">🌃 Mumbai</a></li>
+    <li><a href="#" onclick="filterByCity('Pune')">🏘 Pune</a></li>
+    <li><a href="#" onclick="navigateTo('about')">ℹ️ About Us</a></li>
+    <li><a href="#" onclick="navigateTo('contact')">📞 Contact</a></li>
+    <li><a href="tel:+919590144144" style="color:var(--primary);font-weight:600;">📞 +91 9590 144 144</a></li>
+  </ul>
+</nav>
+
+<!-- ============================= -->
+<!-- ===== PAGE: HOME ===== -->
+<!-- ============================= -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="dot"></div>
+          India's Trusted Property Advisory
+        </div>
+        <h1>Find Your <em>Dream Home</em> Across India</h1>
+        <p>Explore 8,000+ premium properties — from luxury apartments to upcoming launches — across Bangalore, Hyderabad, Mumbai and more.</p>
+
+        <!-- Search Box -->
+        <div class="search-box">
+          <div class="search-field">
+            <label>Search</label>
+            <input type="text" id="search-input" placeholder="Project, locality, builder...">
+          </div>
+          <div class="search-field">
+            <label>City</label>
+            <select id="search-city">
+              <option value="all">All Cities</option>
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Mumbai Region</option>
+              <option>Pune</option>
+              <option>Chennai</option>
+              <option>Goa</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>Property Type</label>
+            <select id="search-type">
+              <option value="all">All Types</option>
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Plot</option>
+            </select>
+          </div>
+          <button class="btn-search" onclick="handleSearch()">🔍 Search</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="number" data-count="8400" data-suffix="+">0+</span>
+            <span class="label">Properties Listed</span>
+          </div>
+          <div class="stat-item">
+            <span class="number" data-count="150" data-suffix="+">0+</span>
+            <span class="label">Top Builders</span>
+          </div>
+          <div class="stat-item">
+            <span class="number" data-count="12" data-suffix="+">0+</span>
+            <span class="label">Cities</span>
+          </div>
+          <div class="stat-item">
+            <span class="number" data-count="25000" data-suffix="+">0+</span>
+            <span class="label">Happy Clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Property Card -->
+    <div class="hero-float-card">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Featured Property">
+      <div class="hero-card-info">
+        <div>
+          <h4>Prestige Lakeside</h4>
+          <p>📍 Whitefield, Bangalore</p>
+        </div>
+        <div class="hero-card-price">₹1.2 Cr</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section id="stats-section" style="background:white;padding:40px 0;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center;">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--primary);">15+ Yrs</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;">Industry Experience</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--primary);">₹2800 Cr+</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;">Properties Transacted</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--primary);">4.9 ⭐</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;">Average Client Rating</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--primary);">100%</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;">Legal Verified Projects</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties -->
+  <section style="padding:80px 0;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Featured Properties</div>
+        <h2>Handpicked Premium Listings</h2>
+        <p>Explore our curated selection of residential properties from India's most trusted developers.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="filterProperties('all')">All Properties</button>
+        <button class="filter-tab" data-filter="apartment" onclick="filterProperties('apartment')">Apartments</button>
+        <button class="filter-tab" data-filter="villa" onclick="filterProperties('villa')">Villas</button>
+        <button class="filter-tab" data-filter="plot" onclick="filterProperties('plot')">Plots</button>
+        <button class="filter-tab" data-filter="luxury" onclick="filterProperties('luxury')">Luxury</button>
+      </div>
+
+      <div class="properties-grid" id="featured-properties"></div>
+
+      <div style="text-align:center;margin-top:48px;">
+        <button onclick="navigateTo('listings')" style="padding:14px 40px;background:var(--primary);color:white;border:none;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--primary-light)'" onmouseout="this.style.background='var(--primary)'">
+          View All Properties →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse by City -->
+  <section style="padding:80px 0;background:white;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Explore Cities</div>
+        <h2>Properties Across India</h2>
+        <p>Browse real estate in India's fastest-growing cities — from tech hubs to coastal destinations.</p>
+      </div>
+      <div class="cities-grid" id="cities-grid"></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section style="padding:80px 0;background:var(--bg);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Why HomzNest</div>
+        <h2>Your Trusted Property Partner</h2>
+        <p>We go beyond listings to make your property journey seamless, transparent, and rewarding.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in fade-in-delay-1">
+          <div class="feature-icon">🔍</div>
+          <h3>Verified Listings Only</h3>
+          <p>Every property on HomzNest is legally verified, RERA registered, and cross-checked by our expert team before listing.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-2">
+          <div class="feature-icon">👨‍💼</div>
+          <h3>Dedicated Advisors</h3>
+          <p>Get a personal property advisor assigned to you, with deep knowledge of your target market and investment goals.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-3">
+          <div class="feature-icon">💰</div>
+          <h3>Best Price Guarantee</h3>
+          <p>We negotiate directly with developers to get you the most competitive pricing and exclusive pre-launch offers.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-4">
+          <div class="feature-icon">📋</div>
+          <h3>End-to-End Support</h3>
+          <p>From property search to documentation, home loan, registration and handover — we're with you every step.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-1">
+          <div class="feature-icon">🌍</div>
+          <h3>NRI Corner</h3>
+          <p>Specialized team for NRI buyers with seamless remote buying process, legal support and property management services.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-2">
+          <div class="feature-icon">📈</div>
+          <h3>Investment Insights</h3>
+          <p>Data-driven market reports, price trends and locality analysis to help you make the smartest investment decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section" style="padding:80px 0;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Testimonials</div>
+        <h2>What Our Clients Say</h2>
+        <p>Thousands of happy homeowners and investors trust HomzNest for their property journeys.</p>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="testimonials-track"></div>
+      </div>
+      <div class="slider-dots" id="testimonial-dots"></div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="padding:80px 0;background:var(--bg);">
+    <div class="container">
+      <div class="cta-banner fade-in">
+        <div>
+          <h2>Ready to Find Your Dream Home?</h2>
+          <p>Talk to our property advisor — free consultation, no obligations.</p>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <button class="btn-cta-white" onclick="navigateTo('contact')">Book Free Consultation</button>
+          <button onclick="openWhatsApp()" style="padding:14px 28px;background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.4);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);white-space:nowrap;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+            💬 WhatsApp Us
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================= -->
+<!-- ===== PAGE: LISTINGS ===== -->
+<!-- ============================= -->
+<div class="page" id="page-listings">
+  <div class="listings-page">
+    <div class="listings-header">
+      <div class="container">
+        <h1 class="fade-in">All Properties</h1>
+        <p class="fade-in">Browse our complete collection of verified properties across India</p>
+      </div>
+    </div>
+
+    <div class="container" style="padding-bottom:80px;">
+      <div class="listings-layout">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <h4>🔎 Filter Properties</h4>
+            <div class="filter-group">
+              <label>City</label>
+              <select id="filter-city" onchange="applyFilters()">
+                <option value="all">All Cities</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Mumbai Region</option>
+                <option>Pune</option>
+                <option>Chennai</option>
+                <option>Goa</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Property Type</label>
+              <select id="filter-type" onchange="applyFilters()">
+                <option value="all">All Types</option>
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>Plot</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Budget</label>
+              <select id="filter-budget" onchange="applyFilters()">
+                <option value="all">Any Budget</option>
+                <option value="under50">Under ₹50 Lakhs</option>
+                <option value="50-1cr">₹50L – ₹1 Crore</option>
+                <option value="1cr-2cr">₹1Cr – ₹2 Crore</option>
+                <option value="above2cr">Above ₹2 Crore</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Status</label>
+              <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" checked> New Launch</label>
+                <label class="checkbox-item"><input type="checkbox" checked> Upcoming</label>
+                <label class="checkbox-item"><input type="checkbox" checked> Pre-Launch</label>
+                <label class="checkbox-item"><input type="checkbox" checked> Luxury</label>
+              </div>
+            </div>
+            <button class="btn-apply-filter" onclick="applyFilters()">Apply Filters</button>
+            <button onclick="document.getElementById('filter-city').value='all';document.getElementById('filter-type').value='all';document.getElementById('filter-budget').value='all';applyFilters()" style="width:100%;padding:9px;background:transparent;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.875rem;cursor:pointer;margin-top:8px;transition:var(--transition);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              Reset Filters
+            </button>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="sidebar-card">
+            <h4>📊 Market Stats</h4>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                <span style="font-size:0.85rem;color:var(--text-muted);">Avg. Price/sqft</span>
+                <strong style="font-size:0.9rem;color:var(--primary);">₹7,800</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                <span style="font-size:0.85rem;color:var(--text-muted);">Active Listings</span>
+                <strong style="font-size:0.9rem;color:var(--primary);">8,400+</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+                <span style="font-size:0.85rem;color:var(--text-muted);">New This Month</span>
+                <strong style="font-size:0.9rem;color:var(--success);">+240</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact sidebar -->
+          <div class="sidebar-card" style="background:var(--primary);border:none;">
+            <h4 style="color:white;">Need Help?</h4>
+            <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:16px;line-height:1.6;">Our property advisors are ready to guide you.</p>
+            <button onclick="navigateTo('contact')" style="width:100%;padding:10px;background:var(--accent);color:white;border:none;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='#d4911a'" onmouseout="this.style.background='var(--accent)'">
+              📞 Talk to Advisor
+            </button>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div class="listings-results-header">
+            <div class="results-count">Showing <strong id="listings-count">0</strong> properties</div>
+            <select id="sort-select" class="sort-select" onchange="applyFilters()">
+              <option value="default">Sort by: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+          <div class="properties-grid" id="listings-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- ===== PAGE: DETAIL ===== -->
+<!-- ============================= -->
+<div class="page" id="page-detail">
+  <div class="property-detail" id="property-detail-content"></div>
+  <div style="height:60px;"></div>
+</div>
+
+<!-- ============================= -->
+<!-- ===== PAGE: ABOUT ===== -->
+<!-- ============================= -->
+<div class="page" id="page-about">
+  <div class="about-page">
+    <div class="about-hero">
+      <div class="container">
+        <div class="hero-badge" style="margin:0 auto 24px;">
+          <div class="dot"></div> About HomzNest
+        </div>
+        <h1>India's Most Trusted Real Estate Advisory</h1>
+        <p>Helping thousands of families find their dream home for over 15 years across India's major cities.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Mission -->
+      <div class="about-mission fade-in">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" alt="Our Office">
+        </div>
+        <div class="about-text">
+          <div class="section-tag" style="display:inline-block;">Our Story</div>
+          <h2 style="margin-top:12px;">Building Dreams, One Home at a Time</h2>
+          <p>Founded in 2009, HomzNest started as a small team of passionate real estate professionals who believed that buying a home should be transparent, stress-free, and rewarding — not confusing and overwhelming.</p>
+          <p>Today, we're one of India's leading property advisory firms, with dedicated offices across Bangalore, Hyderabad, Mumbai, and Pune, and a network of over 150 developer partners.</p>
+          <p>We've helped over 25,000 families find their perfect home, facilitated transactions worth ₹2,800 Crore+, and maintained a 4.9-star client satisfaction rating — milestones we're incredibly proud of.</p>
+          <div style="display:flex;gap:24px;margin-top:28px;flex-wrap:wrap;">
+            <div style="padding:16px 24px;background:rgba(26,60,94,0.06);border-radius:var(--radius-sm);text-align:center;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--primary);">25K+</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Happy Families</div>
+            </div>
+            <div style="padding:16px 24px;background:rgba(26,60,94,0.06);border-radius:var(--radius-sm);text-align:center;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--primary);">150+</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Builder Partners</div>
+            </div>
+            <div style="padding:16px 24px;background:rgba(26,60,94,0.06);border-radius:var(--radius-sm);text-align:center;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--primary);">12+</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Cities Covered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <section style="padding:60px 0;">
+        <div class="section-header fade-in">
+          <div class="section-tag">Our Values</div>
+          <h2>What We Stand For</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🤝</div>
+            <h3>Transparency</h3>
+            <p>No hidden fees, no misleading information. We believe in complete transparency at every stage of your property journey.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">⚖️</div>
+            <h3>Integrity</h3>
+            <p>We only recommend properties that meet our strict legal and quality standards. Your trust is our most valuable asset.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🎯</div>
+            <h3>Client-First</h3>
+            <p>Your goals drive every decision we make. We're not just selling homes — we're fulfilling dreams and securing futures.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">💡</div>
+            <h3>Innovation</h3>
+            <p>We constantly innovate our processes, technology, and service delivery to give you a world-class property advisory experience.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section style="padding:0 0 80px;">
+        <div class="section-header fade-in">
+          <div class="section-tag">Our Team</div>
+          <h2>Meet Our Leadership</h2>
+          <p>Experienced professionals committed to your real estate success.</p>
+        </div>
+        <div class="team-grid">
+          ${[
+            {name:'Vikram Nair', role:'Founder & CEO', img:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80'},
+            {name:'Sunita Reddy', role:'Head of Operations', img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80'},
+            {name:'Arjun Mehta', role:'Chief Investment Advisor', img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80'},
+            {name:'Deepa Krishnan', role:'NRI Relations Head', img:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80'},
+          ].map(m => `
+            <div class="team-card fade-in">
+              <img src="${m.img}" alt="${m.name}">
+              <div class="team-card-info">
+                <h4>${m.name}</h4>
+                <p>${m.role}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="cta-banner fade-in" style="margin-bottom:80px;">
+        <div>
+          <h2>Join 25,000+ Happy Homeowners</h2>
+          <p>Start your property search with India's most trusted advisors today.</p>
+        </div>
+        <button class="btn-cta-white" onclick="navigateTo('contact')">Get Started →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- ===== PAGE: CONTACT ===== -->
+<!-- ============================= -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="listings-header">
+      <div class="container">
+        <h1 class="fade-in">Get in Touch</h1>
+        <p class="fade-in">Our advisors are ready to help you find your perfect property</p>
+      </div>
+    </div>
+
+    <div class="container" style="padding-bottom:80px;">
+      <div class="contact-layout" style="margin-top:40px;">
+        <div class="contact-info fade-in">
+          <div class="section-tag" style="display:inline-block;margin-bottom:12px;">Contact Us</div>
+          <h2>Let's Talk About Your Property Goals</h2>
+          <p>Whether you're a first-time buyer, seasoned investor, or NRI looking to invest back home — our team is here to guide you every step of the way.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <h4>Call Us</h4>
+              <p>+91 9590 144 144</p>
+              <p>Mon–Sat, 9 AM – 8 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-item-text">
+              <h4>Email Us</h4>
+              <p>hello@homznest.in</p>
+              <p>We reply within 2 hours</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>Head Office</h4>
+              <p>No. 42, 3rd Floor, MG Road</p>
+              <p>Bangalore, Karnataka – 560001</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div class="contact-item-text">
+              <h4>WhatsApp</h4>
+              <p>+91 9590 144 144</p>
+              <p><a href="javascript:openWhatsApp()" style="color:var(--primary);font-weight:500;">Start Chat →</a></p>
+            </div>
+          </div>
+
+          <!-- Office locations -->
+          <div style="margin-top:32px;padding:24px;background:var(--bg);border-radius:var(--radius);">
+            <h4 style="margin-bottom:14px;font-family:'Playfair Display',serif;">Our Offices</h4>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${['Bangalore (HQ)','Hyderabad','Mumbai','Pune'].map(city => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+                  <span style="font-size:0.9rem;font-weight:500;">📍 ${city}</span>
+                  <span style="font-size:0.8rem;color:var(--text-muted);">Mon–Sat 9AM–7PM</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form fade-in">
+          <h3>Send Us a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="contact-name" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="contact-email" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="contact-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label>City of Interest</label>
+              <select style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;background:var(--bg);outline:none;transition:var(--transition);">
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+                <option>Chennai</option>
+                <option>Goa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Property Type</label>
+            <select style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;background:var(--bg);outline:none;">
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Plot</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contact-message" rows="4" placeholder="Tell us about your property requirements..." style="resize:vertical;"></textarea>
+          </div>
+          <button class="btn-enquire" onclick="submitContact()">Send Message 📨</button>
+          <button class="btn-whatsapp" onclick="openWhatsApp()">💬 Chat on WhatsApp Instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🏠 Homz<span>Nest</span></div>
+        <p class="footer-desc">India's most trusted real estate advisory, helping families find their dream homes across the country's premier cities.</p>
+        <div class="social-links">
+          <div class="social-link" title="Facebook">f</div>
+          <div class="social-link" title="Instagram">in</div>
+          <div class="social-link" title="Twitter">𝕏</div>
+          <div class="social-link" title="YouTube">▶</div>
+          <div class="social-link" title="LinkedIn">Li</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+          <li><a href="#" onclick="navigateTo('listings')">All Properties</a></li>
+          <li><a href="#" onclick="navigateTo('about')">About Us</a></li>
+          <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+          <li><a href="#">NRI Corner</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Cities</h4>
+        <ul>
+          <li><a href="#" onclick="filterByCity('Bangalore')">Bangalore</a></li>
+          <li><a href="#" onclick="filterByCity('Hyderabad')">Hyderabad</a></li>
+          <li><a href="#" onclick="filterByCity('Mumbai Region')">Mumbai</a></li>
+          <li><a href="#" onclick="filterByCity('Pune')">Pune</a></li>
+          <li><a href="#" onclick="filterByCity('Chennai')">Chennai</a></li>
+          <li><a href="#" onclick="filterByCity('Goa')">Goa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.85rem;margin-bottom:14px;color:rgba(255,255,255,0.55);">Get latest property launches, market insights and exclusive deals.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Enter your email" id="newsletter-email">
+          <button class="btn-subscribe" onclick="const v=document.getElementById('newsletter-email').value;if(v){showToast('✅ Subscribed!','success');document.getElementById('newsletter-email').value=''}else{showToast('Enter a valid email','error')}">Subscribe</button>
+        </div>
+        <p style="font-size:0.75rem;margin-top:12px;color:rgba(255,255,255,0.35);">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 HomzNest Real Estate Advisory. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">RERA Disclosure</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== ENQUIRY MODAL ===== -->
+<div class="modal-overlay" id="enquiry-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Enquire About Property</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="modal-prop-title" style="font-weight:600;color:var(--text);margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.1rem;"></p>
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="modal-name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>Mobile Number *</label>
+        <input type="tel" id="modal-phone" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="modal-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Your Query</label>
+        <textarea rows="3" placeholder="Tell us what you're looking for..." style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;resize:vertical;outline:none;background:var(--bg);"></textarea>
+      </div>
+      <button class="btn-enquire" onclick="submitEnquiry()">Submit Enquiry</button>
+      <button class="btn-whatsapp" onclick="openWhatsApp();closeModal()">💬 Chat on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== IMAGE MODAL ===== -->
+<div class="modal-overlay" id="image-modal" style="background:rgba(0,0,0,0.92);">
+  <div style="max-width:900px;width:100%;position:relative;">
+    <button onclick="closeModal()" style="position:absolute;top:-16px;right:-16px;background:white;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem;z-index:1;display:flex;align-items:center;justify-content:center;">✕</button>
+    <img id="modal-image" src="" alt="Property" style="width:100%;border-radius:var(--radius);max-height:80vh;object-fit:contain;">
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="back-to-top" title="Back to top">↑</button>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a class="whatsapp-float" href="https://wa.me/919590144144" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script src="main.js"></script>
+</body>
+</html>
